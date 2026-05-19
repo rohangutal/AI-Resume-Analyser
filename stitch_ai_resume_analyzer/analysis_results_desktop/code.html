@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#4b65f7",
+                        "on-tertiary-fixed": "#141c26",
+                        "tertiary-fixed-dim": "#bfc7d4",
+                        "secondary-fixed": "#dee0ff",
+                        "inverse-on-surface": "#f0f0f3",
+                        "on-primary-container": "#8ebdf9",
+                        "secondary-fixed-dim": "#bac3ff",
+                        "surface-container-highest": "#e2e2e5",
+                        "on-surface": "#1a1c1e",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e2e2e5",
+                        "tertiary-fixed": "#dbe3f1",
+                        "on-error": "#ffffff",
+                        "background": "#f9f9fc",
+                        "outline-variant": "#c2c7d1",
+                        "on-secondary-fixed-variant": "#052fc8",
+                        "primary-fixed-dim": "#a0c9ff",
+                        "on-tertiary-container": "#b3bbc8",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#434b56",
+                        "on-background": "#1a1c1e",
+                        "inverse-primary": "#a0c9ff",
+                        "on-primary-fixed": "#001c37",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f3f6",
+                        "secondary": "#2d4add",
+                        "surface-tint": "#2d6197",
+                        "primary": "#00355f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9fc",
+                        "surface-container-high": "#e8e8ea",
+                        "surface-bright": "#f9f9fc",
+                        "outline": "#727780",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-fixed-variant": "#07497d",
+                        "on-secondary-fixed": "#000f5c",
+                        "tertiary": "#2c343f",
+                        "surface-dim": "#dadadc",
+                        "inverse-surface": "#2f3133",
+                        "on-surface-variant": "#42474f",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#d2e4ff",
+                        "on-tertiary-fixed-variant": "#3f4752",
+                        "primary-container": "#0f4c81",
+                        "surface-container": "#eeeef0",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "stack_sm": "8px",
+                        "margin_page": "32px",
+                        "sidebar_width": "280px",
+                        "unit": "4px",
+                        "stack_md": "16px",
+                        "container_max_width": "1440px",
+                        "stack_lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "body-sm": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "data-tabular": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "title-sm": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { background-color: #F4F7F9; }
+        .data-card { border-top: 4px solid #0F4C81; }
+        .score-gradient {
+            background: conic-gradient(#0F4C81 85%, #E1E4E8 0);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] border-r border-slate-200 bg-white flex flex-col py-6 px-4 space-y-2 z-50">
+<div class="px-4 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg">psychology</span>
+</div>
+<div>
+<h1 class="text-lg font-extrabold text-[#0F4C81] tracking-tight">CareerPulse AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">AI Resume Intelligence</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors duration-200 ease-in-out font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors duration-200 ease-in-out font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+                Upload
+            </a>
+<a class="bg-slate-50 text-[#0F4C81] font-bold border-r-2 border-[#0F4C81] flex items-center gap-3 px-4 py-3 rounded-lg font-manrope text-sm transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Analysis
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors duration-200 ease-in-out font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+                Match
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors duration-200 ease-in-out font-manrope text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                Profile
+            </a>
+</nav>
+<div class="mt-auto px-4 pt-4 border-t border-slate-100">
+<button class="w-full bg-[#0F4C81] text-white py-3 px-4 rounded font-manrope text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all">
+                Analyze New Resume
+            </button>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 flex justify-between items-center px-8 z-40">
+<div class="flex items-center gap-2">
+<span class="text-slate-400 text-sm">Analysis Results</span>
+<span class="text-slate-300">/</span>
+<span class="text-slate-900 font-bold font-manrope text-sm">Senior_Product_Designer_v2.pdf</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 text-lg">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded text-sm w-64 focus:ring-2 focus:ring-[#0F4C81]/20 outline-none" placeholder="Search insights..." type="text"/>
+</div>
+<div class="flex items-center gap-4 border-l border-slate-200 pl-6">
+<button class="text-slate-500 hover:text-[#0F4C81] transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-[#0F4C81] transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-slate-200" data-alt="Professional headshot of a middle-aged male executive in a grey suit, soft office lighting, clean minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3YnHXsJ86VsSos1IM-v76xFNDhJ7edU1PSycvGoeVNyLH7WuEj1GaJq2F-H89gBxdaBup6wZqL1aI0CCPFyNzQHJtb0NeK1ZJE6Ls6735wNz1RYPQLkH6PjXgNDaqZ9jiSUGm74MqMw-hIhwITN-WNhFCixZWVRERIIaf9gZCPNU6rMki5blUpJGQx_H4-a-ZHP36_9OU_GFcmRHiX2i_cbms3EaojuINU4nwWrh00QjvWLyCNJPrAk1kqGZxpKSk07jw2WIZCsY_"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] pt-24 pb-12 px-8 max-w-[1440px]">
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Column: Overall Score -->
+<div class="col-span-12 lg:col-span-3 space-y-6">
+<div class="bg-white border border-slate-200 p-6 rounded-lg data-card">
+<h3 class="font-label-caps text-label-caps text-slate-500 mb-6">OVERALL RESUME SCORE</h3>
+<div class="flex flex-col items-center justify-center py-4">
+<div class="relative w-40 h-40 flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border-[12px] border-slate-100"></div>
+<!-- Circular Gauge Representation -->
+<svg class="w-full h-full -rotate-90">
+<circle cx="80" cy="80" fill="transparent" r="68" stroke="#0F4C81" stroke-dasharray="427" stroke-dashoffset="64" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-display-lg text-display-lg text-[#0F4C81]">85</span>
+<span class="text-slate-400 font-bold text-xs">/ 100</span>
+</div>
+</div>
+<p class="mt-6 text-center text-slate-600 font-body-sm px-2">
+                            Your resume is in the <span class="text-[#0F4C81] font-bold">top 12%</span> for Product Design roles.
+                        </p>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500">Readability</span>
+<span class="font-bold text-slate-700">92%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full w-[92%]"></div>
+</div>
+<div class="flex justify-between items-center text-sm pt-2">
+<span class="text-slate-500">Impact Score</span>
+<span class="font-bold text-slate-700">78%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full w-[78%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-white border border-slate-200 p-6 rounded-lg shadow-sm">
+<h3 class="font-label-caps text-label-caps text-slate-500 mb-4">MATCHING ROLE</h3>
+<div class="flex items-start gap-4">
+<div class="bg-slate-50 p-2 rounded">
+<span class="material-symbols-outlined text-[#0F4C81]">work_outline</span>
+</div>
+<div>
+<p class="font-bold text-slate-800">Senior Product Designer</p>
+<p class="text-xs text-slate-500">FinTech &amp; SaaS Focus</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Middle Column: Strengths & Opportunities -->
+<div class="col-span-12 lg:col-span-6 space-y-6">
+<!-- Strengths Section -->
+<div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+<h3 class="font-title-sm text-title-sm text-slate-800">Key Strengths</h3>
+<span class="bg-green-50 text-green-700 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">High Impact</span>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 border border-slate-100 bg-slate-50/30 rounded-lg group hover:border-primary-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-green-500 text-sm">check_circle</span>
+<p class="font-bold text-slate-800 text-sm">Action-Oriented Language</p>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">
+                                You use powerful verbs like "Spearheaded," "Architected," and "Optimized" effectively throughout your experience.
+                            </p>
+</div>
+<div class="p-4 border border-slate-100 bg-slate-50/30 rounded-lg group hover:border-primary-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-green-500 text-sm">check_circle</span>
+<p class="font-bold text-slate-800 text-sm">Quantifiable Results</p>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">
+                                Excellent use of metrics (e.g., "30% increase in retention") to prove the impact of your design decisions.
+                            </p>
+</div>
+<div class="p-4 border border-slate-100 bg-slate-50/30 rounded-lg group hover:border-primary-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-green-500 text-sm">check_circle</span>
+<p class="font-bold text-slate-800 text-sm">Seniority Alignment</p>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">
+                                Your listed responsibilities match 94% of "Senior-level" keyword expectations for tier-1 tech firms.
+                            </p>
+</div>
+<div class="p-4 border border-slate-100 bg-slate-50/30 rounded-lg group hover:border-primary-container transition-colors cursor-pointer">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-green-500 text-sm">check_circle</span>
+<p class="font-bold text-slate-800 text-sm">Layout Hierarchy</p>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed">
+                                Information architecture is clean and easily scannable by ATS algorithms and human recruiters.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Opportunities Section -->
+<div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+<h3 class="font-title-sm text-title-sm text-slate-800">Critical Improvements</h3>
+<span class="bg-error-container text-error px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Action Required</span>
+</div>
+<div class="p-0">
+<div class="p-6 flex items-start gap-4 border-b border-slate-50 hover:bg-slate-50/50 transition-colors cursor-pointer">
+<div class="bg-error-container text-error p-2 rounded shrink-0">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-slate-800 text-sm mb-1">Missing Modern Prototyping Tools</p>
+<p class="text-xs text-slate-600 leading-relaxed mb-3">
+                                    Your skills section lacks mentions of <strong>Framer</strong> or <strong>Protopie</strong>, which are currently trending for Senior Design roles.
+                                </p>
+<div class="flex gap-2">
+<span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-[10px] font-medium border border-slate-200">+ Add Framer</span>
+<span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-[10px] font-medium border border-slate-200">+ Add ProtoPie</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+<div class="p-6 flex items-start gap-4 hover:bg-slate-50/50 transition-colors cursor-pointer">
+<div class="bg-amber-100 text-amber-700 p-2 rounded shrink-0">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-slate-800 text-sm mb-1">Strengthen the Professional Summary</p>
+<p class="text-xs text-slate-600 leading-relaxed">
+                                    Your summary is a bit generic. Consider mentioning specific industry expertise like "High-growth FinTech" or "Enterprise SaaS Architecture" to stand out.
+                                </p>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Keywords & Benchmarks -->
+<div class="col-span-12 lg:col-span-3 space-y-6">
+<div class="bg-white border border-slate-200 p-6 rounded-lg">
+<h3 class="font-label-caps text-label-caps text-slate-500 mb-4">KEYWORD SUGGESTIONS</h3>
+<div class="flex flex-wrap gap-2">
+<span class="bg-[#E8F0FE] text-[#0F4C81] px-3 py-1.5 rounded-full text-xs font-bold border border-slate-100">Design Systems</span>
+<span class="bg-[#E8F0FE] text-[#0F4C81] px-3 py-1.5 rounded-full text-xs font-bold border border-slate-100">Stakeholder Mgmt</span>
+<span class="bg-[#E8F0FE] text-[#0F4C81] px-3 py-1.5 rounded-full text-xs font-bold border border-slate-100">A/B Testing</span>
+<span class="bg-slate-50 text-slate-400 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200">User Research</span>
+<span class="bg-slate-50 text-slate-400 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200">Accessibility</span>
+<span class="bg-slate-50 text-slate-400 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200">React for Designers</span>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100">
+<p class="text-[11px] text-slate-400 font-medium mb-3 uppercase tracking-tighter">ATS Impact Rating</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-500 text-lg">trending_up</span>
+<span class="text-sm font-bold text-slate-700">High Scannability</span>
+</div>
+</div>
+</div>
+<div class="bg-[#0F4C81] p-6 rounded-lg text-white">
+<h3 class="text-[10px] font-bold uppercase tracking-widest opacity-70 mb-4">MARKET BENCHMARKS</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs mb-1 opacity-90">
+<span>Experience Match</span>
+<span>Above Average</span>
+</div>
+<div class="w-full bg-white/20 h-1 rounded-full">
+<div class="bg-white h-full w-[88%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1 opacity-90">
+<span>Skill Density</span>
+<span>Market Leading</span>
+</div>
+<div class="w-full bg-white/20 h-1 rounded-full">
+<div class="bg-white h-full w-[94%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1 opacity-90">
+<span>Education Relevance</span>
+<span>Average</span>
+</div>
+<div class="w-full bg-white/20 h-1 rounded-full">
+<div class="bg-white h-full w-[65%]"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-white/30 rounded text-xs font-bold hover:bg-white/10 transition-colors">
+                        View Detailed Comparison
+                    </button>
+</div>
+<div class="bg-white border border-slate-200 p-1 rounded-lg overflow-hidden">
+<img alt="Analytics chart visual" class="w-full h-32 object-cover rounded" data-alt="Modern abstract data visualization showing growth trends with blue and white bars on a light grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2Hf6TH2vQSs37Mc-2CEjZA13gpRydQbXRRdzLG8F8obnjcC0NIvIHxDGl24OD78mtpBKNKqfHcboyto2bdXx_-vwXoRMY6GJbs8xa3w9BA9p9iG5XmAA0hWmvdXC0OR7fmXhnKRjLzeJtVkQR4apjAi56LrPB6hnHM5Qze6pdpDcHmv_i5zNeUWjr-YLXciMpfbAVgvIyJiQLLZ1dHjweg_TM_MfgUnInYuO7ytaZ66IOxly7pcZ52JbEvTzpmL3yiMgu0gNlgEqS"/>
+<div class="p-3">
+<p class="text-xs font-bold text-slate-800">Salary Insight</p>
+<p class="text-[11px] text-slate-500 mt-1">Based on your experience profile, similar candidates are earning 15% above market.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="ml-[280px] w-[calc(100%-280px)] border-t border-slate-200 bg-slate-50 flex flex-col md:flex-row justify-between items-center py-8 px-12 gap-4">
+<div class="flex flex-col gap-1">
+<span class="text-sm font-bold text-slate-700">CareerPulse AI</span>
+<p class="font-manrope text-xs text-slate-500">© 2024 CareerPulse AI. Precise analysis for career growth.</p>
+</div>
+<div class="flex gap-6">
+<a class="font-manrope text-xs text-slate-500 hover:text-[#0F4C81] transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-[#0F4C81] transition-colors cursor-pointer" href="#">Terms of Service</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-[#0F4C81] transition-colors cursor-pointer" href="#">Help Center</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-[#0F4C81] transition-colors cursor-pointer" href="#">API Reference</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-[#0F4C81] transition-colors cursor-pointer" href="#">Enterprise</a>
+</div>
+</footer>
+</body></html>

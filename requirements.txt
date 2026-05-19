@@ -1,0 +1,9 @@
+flask
+Flask-SQLAlchemy
+google-genai
+PyPDF2
+python-docx
+python-dotenv
+reportlab
+bcrypt
+PyJWT

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareerPulse AI - Upload Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#4b65f7",
+                    "on-tertiary-fixed": "#141c26",
+                    "tertiary-fixed-dim": "#bfc7d4",
+                    "secondary-fixed": "#dee0ff",
+                    "inverse-on-surface": "#f0f0f3",
+                    "on-primary-container": "#8ebdf9",
+                    "secondary-fixed-dim": "#bac3ff",
+                    "surface-container-highest": "#e2e2e5",
+                    "on-surface": "#1a1c1e",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#e2e2e5",
+                    "tertiary-fixed": "#dbe3f1",
+                    "on-error": "#ffffff",
+                    "background": "#f9f9fc",
+                    "outline-variant": "#c2c7d1",
+                    "on-secondary-fixed-variant": "#052fc8",
+                    "primary-fixed-dim": "#a0c9ff",
+                    "on-tertiary-container": "#b3bbc8",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#434b56",
+                    "on-background": "#1a1c1e",
+                    "inverse-primary": "#a0c9ff",
+                    "on-primary-fixed": "#001c37",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f3f3f6",
+                    "secondary": "#2d4add",
+                    "surface-tint": "#2d6197",
+                    "primary": "#00355f",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f9f9fc",
+                    "surface-container-high": "#e8e8ea",
+                    "surface-bright": "#f9f9fc",
+                    "outline": "#727780",
+                    "on-secondary-container": "#fffbff",
+                    "on-primary-fixed-variant": "#07497d",
+                    "on-secondary-fixed": "#000f5c",
+                    "tertiary": "#2c343f",
+                    "surface-dim": "#dadadc",
+                    "inverse-surface": "#2f3133",
+                    "on-surface-variant": "#42474f",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#d2e4ff",
+                    "on-tertiary-fixed-variant": "#3f4752",
+                    "primary-container": "#0f4c81",
+                    "surface-container": "#eeeef0",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "stack_sm": "8px",
+                    "margin_page": "32px",
+                    "sidebar_width": "280px",
+                    "unit": "4px",
+                    "stack_md": "16px",
+                    "container_max_width": "1440px",
+                    "stack_lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Manrope"],
+                    "body-sm": ["Manrope"],
+                    "label-caps": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "data-tabular": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "title-sm": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .upload-gradient {
+            background: linear-gradient(135deg, rgba(15, 76, 129, 0.02) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] border-r border-slate-200 bg-white flex flex-col py-6 px-4 space-y-2 z-50">
+<div class="px-4 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl">psychology</span>
+</div>
+<div>
+<h1 class="text-lg font-extrabold text-[#0F4C81] tracking-tight leading-none">CareerPulse AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-1">AI Resume Intelligence</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200 ease-in-out font-manrope text-sm font-medium rounded" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-slate-50 text-[#0F4C81] font-bold border-r-2 border-[#0F4C81] font-manrope text-sm rounded" href="#">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+                Upload
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200 ease-in-out font-manrope text-sm font-medium rounded" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Analysis
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200 ease-in-out font-manrope text-sm font-medium rounded" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+                Match
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-50 transition-colors duration-200 ease-in-out font-manrope text-sm font-medium rounded" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                Profile
+            </a>
+</nav>
+<div class="pt-4 mt-auto">
+<button class="w-full py-3 px-4 bg-primary-container text-white rounded font-manrope text-sm font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">add</span>
+                Analyze New Resume
+            </button>
+</div>
+</aside>
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] border-b border-slate-200 bg-white/80 backdrop-blur-md flex justify-between items-center h-16 px-8 z-30">
+<div class="flex items-center gap-4">
+<h2 class="hidden md:block text-xl font-black text-[#0F4C81]">Resume Upload Center</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<input class="w-64 pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-[#0F4C81]/20 focus:outline-none transition-all" placeholder="Search files..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-[#0F4C81] transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-[#0F4C81] transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden border border-slate-200">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional man in his 30s with a clean and neutral studio background for corporate profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlu7vwe37KEfYSxKOZBA_zs_yPLKsLsHroNGO9e-LdfX-1WedJ6-Xr-InysKVl-rRdaMJnKMN_Fvt34W_h82l5GLetbySfAwhjXtj9mm8qn3kX_mtZO7o0Yhti5Uie9jTrkPJ5ZNtf_dAPKyYP_iO86Qchtfm7u8vOtB3JL8lxz1PI34KFcmRlSkIScFG5MpDClQKJugGxC1lcDsa7i3m7uOnuhSYiPy-yT_i9RcDxlx3_jDS2RGHeBmwvgQCxY1Id3RqMiyxfZW1G"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-16 min-h-screen">
+<div class="max-w-[1440px] mx-auto p-8 space-y-8">
+<!-- Page Header -->
+<div class="space-y-1">
+<h3 class="font-headline-md text-headline-md text-primary">Upload Resumes</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Drag and drop files to start the AI-powered intelligence parsing.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Center Upload Zone -->
+<div class="col-span-12 lg:col-span-8 bg-white border border-slate-200 rounded-lg p-10 flex flex-col items-center justify-center space-y-6 upload-gradient relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-[#0F4C81]"></div>
+<div class="w-20 h-20 rounded-full bg-slate-50 flex items-center justify-center border-2 border-dashed border-slate-200 group-hover:border-[#0F4C81] transition-colors">
+<span class="material-symbols-outlined text-4xl text-[#0F4C81]" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+</div>
+<div class="text-center space-y-2">
+<h4 class="font-title-sm text-title-sm text-primary">Drag and drop your resumes here</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Support for PDF, DOCX, and TXT files (Max 10MB per file)</p>
+</div>
+<button class="px-8 py-3 bg-primary-container text-white rounded font-manrope text-sm font-bold flex items-center justify-center gap-2 transition-all hover:opacity-90 active:scale-[0.98]">
+                        Browse Files
+                    </button>
+<div class="pt-4 flex gap-4">
+<div class="flex items-center gap-2 px-3 py-1 bg-slate-50 border border-slate-100 rounded">
+<span class="material-symbols-outlined text-xs text-slate-400">check_circle</span>
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Multi-file support</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-slate-50 border border-slate-100 rounded">
+<span class="material-symbols-outlined text-xs text-slate-400">check_circle</span>
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">OCR Enabled</span>
+</div>
+</div>
+</div>
+<!-- Analysis Queue/Status Card -->
+<div class="col-span-12 lg:col-span-4 bg-white border border-slate-200 rounded-lg flex flex-col overflow-hidden">
+<div class="p-5 border-b border-slate-100 bg-slate-50/50">
+<h4 class="font-title-sm text-title-sm text-primary">Active Analysis</h4>
+</div>
+<div class="p-5 flex-1 space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="font-body-md text-primary font-bold">Resume_Senior_PM.pdf</span>
+<span class="text-xs font-bold text-[#0F4C81]">75%</span>
+</div>
+<div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-[#0F4C81] w-3/4 rounded-full"></div>
+</div>
+<p class="text-[11px] text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sync</span> Extracting skills and experience...
+                            </p>
+</div>
+<div class="space-y-2 opacity-60">
+<div class="flex justify-between items-end">
+<span class="font-body-md text-primary font-bold">Designer_Portfolio.pdf</span>
+<span class="text-xs font-bold text-slate-400">Waiting</span>
+</div>
+<div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-slate-300 w-0"></div>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-slate-50">
+<div class="bg-blue-50/50 p-4 rounded border border-blue-100">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-blue-600">info</span>
+<p class="text-xs text-blue-800 leading-relaxed">
+                                        Pro tip: Upload multiple resumes to generate a <span class="font-bold">Comparative Fit Score</span> automatically.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Uploads Table Section -->
+<div class="col-span-12 bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm">
+<div class="p-6 border-b border-slate-200 flex justify-between items-center">
+<h4 class="font-title-sm text-title-sm text-primary">Recent Uploads</h4>
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors border border-slate-200 rounded">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors border border-slate-200 rounded">
+<span class="material-symbols-outlined text-sm">refresh</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 border-b border-slate-200">
+<th class="px-6 py-4 font-label-caps text-label-caps text-slate-500 uppercase">File Name</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-slate-500 uppercase">Uploaded Date</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-slate-500 uppercase">Size</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-slate-500 uppercase">Status</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-slate-500 uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-red-500">picture_as_pdf</span>
+<span class="font-data-tabular text-primary">Marketing_Lead_JohnDoe.pdf</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-slate-600">Oct 24, 2024</td>
+<td class="px-6 py-4 font-body-sm text-slate-600">1.2 MB</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700">
+                                            Completed
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary-container px-2">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+<button class="text-slate-400 hover:text-red-600 px-2">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</td>
+</tr>
+<tr class="bg-slate-50/30 hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-500">description</span>
+<span class="font-data-tabular text-primary">Software_Engineer_CV.docx</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-slate-600">Oct 23, 2024</td>
+<td class="px-6 py-4 font-body-sm text-slate-600">845 KB</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700">
+                                            Analyzing
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary-container px-2">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+<button class="text-slate-400 hover:text-red-600 px-2">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-red-500">picture_as_pdf</span>
+<span class="font-data-tabular text-primary">Senior_Accountant_v2.pdf</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-slate-600">Oct 22, 2024</td>
+<td class="px-6 py-4 font-body-sm text-slate-600">2.4 MB</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700">
+                                            Completed
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary-container px-2">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+<button class="text-slate-400 hover:text-red-600 px-2">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs text-slate-500">Showing 3 of 12 uploads</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-slate-200 rounded text-xs text-slate-500 hover:bg-slate-50">Previous</button>
+<button class="px-3 py-1 bg-slate-100 border border-slate-200 rounded text-xs text-primary font-bold">1</button>
+<button class="px-3 py-1 border border-slate-200 rounded text-xs text-slate-500 hover:bg-slate-50">Next</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Authority: JSON) -->
+<footer class="relative ml-[280px] w-[calc(100%-280px)] border-t border-slate-200 bg-slate-50 flex flex-col md:flex-row justify-between items-center py-8 px-12 gap-4">
+<div class="flex flex-col gap-1">
+<span class="text-sm font-bold text-slate-700">CareerPulse AI</span>
+<p class="font-manrope text-xs text-slate-500">© 2024 CareerPulse AI. Precise analysis for career growth.</p>
+</div>
+<div class="flex flex-wrap gap-6 justify-center">
+<a class="font-manrope text-xs text-slate-500 hover:text-[#0F4C81] transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-[#0F4C81] transition-colors cursor-pointer" href="#">Terms of Service</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-[#0F4C81] transition-colors cursor-pointer" href="#">Help Center</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-[#0F4C81] transition-colors cursor-pointer" href="#">API Reference</a>
+<a class="font-manrope text-xs text-slate-500 hover:text-[#0F4C81] transition-colors cursor-pointer" href="#">Enterprise</a>
+</div>
+</footer>
+</body></html>

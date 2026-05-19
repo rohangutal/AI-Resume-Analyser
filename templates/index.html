@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerPulse AI — Resume Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-light: #818CF8;
+      --violet: #7C3AED;
+      --sky: #0EA5E9;
+      --emerald: #10B981;
+      --rose: #F43F5E;
+      --amber: #F59E0B;
+      --surface: #FFFFFF;
+      --bg: #F0F2FF;
+      --bg2: #FAFBFF;
+      --border: #E4E7FF;
+      --border2: #D1D5F7;
+      --text: #0B0E2D;
+      --text2: #3D4278;
+      --muted: #6B7280;
+      --faint: #9CA3AF;
+      --grad: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      --grad2: linear-gradient(135deg, #818CF8 0%, #C084FC 100%);
+      --grad-sky: linear-gradient(135deg, #0EA5E9, #06B6D4);
+      --shadow-sm: 0 1px 3px rgba(79,70,229,.08), 0 1px 2px rgba(0,0,0,.04);
+      --shadow: 0 4px 16px rgba(79,70,229,.10), 0 2px 6px rgba(0,0,0,.05);
+      --shadow-lg: 0 12px 40px rgba(79,70,229,.15), 0 4px 12px rgba(0,0,0,.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --sidebar-w: 272px;
+      --topbar-h: 68px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    h1,h2,h3,h4 { font-family: 'Sora', sans-serif; margin: 0; }
+    p { margin: 0; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    a { text-decoration: none; color: inherit; }
+    .ms { font-family: 'Material Symbols Rounded'; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; font-size: 20px; vertical-align: middle; line-height: 1; display: inline-block; }
+    .ms-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+    /* ─── LAYOUT ─────────────────────────────────── */
+    .shell { display: flex; min-height: 100vh; }
+
+    /* ─── SIDEBAR ────────────────────────────────── */
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      z-index: 20;
+      box-shadow: 2px 0 20px rgba(79,70,229,.06);
+      overflow: hidden;
+    }
+    .sidebar-top { padding: 28px 20px 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 4px 32px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--grad); display: grid; place-items: center;
+      box-shadow: 0 4px 14px rgba(79,70,229,.35); flex: none;
+    }
+    .brand-logo .ms { font-size: 22px; color: #fff; font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+    .brand-name { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); }
+    .brand-sub { font-size: 10px; color: var(--muted); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+    .nav-section-label { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding: 0 12px 8px; }
+    .nav { display: flex; flex-direction: column; gap: 3px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px; border-radius: var(--radius-sm);
+      color: var(--muted); font-weight: 500; font-size: 14px;
+      transition: all .18s; position: relative;
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--indigo); background: rgba(79,70,229,.06); }
+    .nav-link.active {
+      color: var(--indigo); background: rgba(79,70,229,.1); font-weight: 600;
+    }
+    .nav-link.active::before {
+      content: ''; position: absolute; left: 0; top: 20%; bottom: 20%;
+      width: 3px; border-radius: 0 4px 4px 0; background: var(--indigo);
+    }
+    .nav-badge {
+      margin-left: auto; background: var(--grad); color: #fff;
+      font-size: 10px; font-weight: 700; padding: 2px 7px;
+      border-radius: 20px; letter-spacing: .04em;
+    }
+    .sidebar-footer {
+      margin-top: auto; padding: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .new-btn {
+      width: 100%; padding: 13px 20px; border-radius: var(--radius-sm);
+      background: var(--grad); color: #fff; font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 14px rgba(79,70,229,.3);
+      transition: all .2s; font-family: 'Sora', sans-serif;
+    }
+    .new-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(79,70,229,.4); }
+    .new-btn:active { transform: translateY(0); }
+
+    /* ─── WORKSPACE ──────────────────────────────── */
+    .workspace { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* ─── TOPBAR ─────────────────────────────────── */
+    .topbar {
+      position: sticky; top: 0; z-index: 15;
+      height: var(--topbar-h);
+      background: rgba(240,242,255,.85); backdrop-filter: blur(16px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 36px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 16px; }
+    .topbar-title { font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 700; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .file-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(79,70,229,.1); color: var(--indigo);
+      border-radius: 20px; padding: 6px 14px;
+      font-size: 12px; font-weight: 600;
+      max-width: 200px; overflow: hidden;
+    }
+    .file-chip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: grid; place-items: center; color: var(--muted);
+      transition: all .18s; cursor: pointer;
+    }
+    .icon-btn:hover { color: var(--indigo); border-color: var(--indigo); background: rgba(79,70,229,.05); }
+    .logout-btn { color: var(--rose); }
+    .logout-btn:hover { border-color: var(--rose); color: var(--rose); background: rgba(244,63,94,.05); }
+
+    /* ─── MAIN CONTENT ───────────────────────────── */
+    .content { padding: 36px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+    /* ─── VIEWS ──────────────────────────────────── */
+    .view { display: none; animation: viewIn .35s ease both; }
+    .view.active { display: block; }
+    @keyframes viewIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    .page-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--indigo); margin-bottom: 6px; }
+    .page-title { font-size: 26px; font-weight: 800; color: var(--text); margin-bottom: 6px; letter-spacing: -.4px; }
+    .page-sub { color: var(--muted); font-size: 14px; }
+    .page-head { margin-bottom: 28px; }
+
+    /* ─── GRID ───────────────────────────────────── */
+    .g { display: grid; gap: 20px; }
+    .g-2 { grid-template-columns: 1fr 1fr; }
+    .g-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .g-12 { grid-template-columns: repeat(12, 1fr); }
+    .c-3 { grid-column: span 3; }
+    .c-4 { grid-column: span 4; }
+    .c-5 { grid-column: span 5; }
+    .c-6 { grid-column: span 6; }
+    .c-7 { grid-column: span 7; }
+    .c-8 { grid-column: span 8; }
+    .c-9 { grid-column: span 9; }
+    .c-12 { grid-column: span 12; }
+
+    /* ─── CARDS ──────────────────────────────────── */
+    .card {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .card:hover { box-shadow: var(--shadow); }
+    .card-head {
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: linear-gradient(180deg, #FAFBFF 0%, #F5F7FF 100%);
+    }
+    .card-head-title { font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .card-head-title .ms { font-size: 18px; color: var(--indigo); }
+    .card-body { padding: 22px; }
+    .card-body-sm { padding: 16px; }
+
+    /* ─── BUTTONS ────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      border-radius: var(--radius-sm); padding: 10px 18px;
+      font-size: 13.5px; font-weight: 600; transition: all .18s;
+      border: 1.5px solid transparent; white-space: nowrap;
+    }
+    .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 3px 12px rgba(79,70,229,.28); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 5px 18px rgba(79,70,229,.38); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-sky { background: var(--grad-sky); color: #fff; box-shadow: 0 3px 12px rgba(14,165,233,.28); }
+    .btn-sky:hover { transform: translateY(-1px); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text2); }
+    .btn-ghost:hover { border-color: var(--indigo); color: var(--indigo); background: rgba(79,70,229,.04); }
+    .btn-danger { background: rgba(244,63,94,.08); border-color: rgba(244,63,94,.2); color: var(--rose); }
+    .btn-soft { background: rgba(79,70,229,.1); color: var(--indigo); border-color: rgba(79,70,229,.2); }
+    .btn-soft:hover { background: rgba(79,70,229,.18); }
+    .btn-full { width: 100%; justify-content: center; }
+    .btn-sm { padding: 7px 13px; font-size: 12px; }
+    .btn-lg { padding: 14px 26px; font-size: 15px; font-weight: 700; }
+    .btn-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    /* ─── BADGES / PILLS ─────────────────────────── */
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; }
+    .badge-blue { background: rgba(79,70,229,.12); color: var(--indigo); }
+    .badge-green { background: rgba(16,185,129,.12); color: #059669; }
+    .badge-red { background: rgba(244,63,94,.12); color: #e11d48; }
+    .badge-amber { background: rgba(245,158,11,.12); color: #d97706; }
+    .badge-gray { background: #F1F5F9; color: var(--muted); }
+
+    /* ─── DROPZONE ───────────────────────────────── */
+    .dropzone {
+      min-height: 260px; border: 2px dashed var(--border2);
+      border-radius: var(--radius); background: var(--bg2);
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; gap: 14px;
+      padding: 40px; position: relative; transition: all .25s;
+      cursor: pointer;
+    }
+    .dropzone:hover, .dropzone.over {
+      border-color: var(--indigo); background: rgba(79,70,229,.04);
+    }
+    .dropzone.over { background: rgba(79,70,229,.07); }
+    .dropzone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .dz-icon {
+      width: 72px; height: 72px; border-radius: 20px;
+      background: linear-gradient(145deg, rgba(79,70,229,.12), rgba(124,58,237,.12));
+      display: grid; place-items: center; transition: transform .25s;
+    }
+    .dz-icon .ms { font-size: 34px; color: var(--indigo); font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 40; }
+    .dropzone:hover .dz-icon, .dropzone.over .dz-icon { transform: scale(1.08) translateY(-4px); }
+    .dz-title { font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); }
+    .dz-sub { font-size: 13px; color: var(--muted); }
+    .file-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 4px; }
+    .file-tag { background: rgba(79,70,229,.08); color: var(--indigo); border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+
+    /* ─── TABLE ──────────────────────────────────── */
+    .tbl-wrap { overflow-x: auto; border-radius: 0 0 var(--radius) var(--radius); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    thead th { padding: 13px 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: #F5F7FF; border-bottom: 1px solid var(--border); }
+    tbody td { padding: 14px 20px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(79,70,229,.025); }
+    .file-cell { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .file-icon { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: rgba(79,70,229,.1); }
+    .file-icon .ms { font-size: 16px; color: var(--indigo); }
+    .tbl-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .empty-row { text-align: center; color: var(--muted); padding: 48px 20px; }
+
+    /* ─── PROGRESS BAR ───────────────────────────── */
+    .pbar { height: 7px; border-radius: 20px; background: #EDEEFF; overflow: hidden; }
+    .pbar-fill { height: 100%; border-radius: 20px; background: var(--grad); transition: width 1s cubic-bezier(.4,0,.2,1); }
+    .pbar-row { display: flex; flex-direction: column; gap: 6px; }
+    .pbar-label { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .pbar-name { color: var(--text2); font-weight: 500; }
+    .pbar-val { color: var(--text); font-weight: 700; font-size: 13px; }
+
+    /* ─── SCORE RING ─────────────────────────────── */
+    .ring-wrap { position: relative; display: inline-block; }
+    .ring-svg { transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: #EDEEFF; stroke-width: 10; }
+    .ring-bar { fill: none; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 502; transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1), stroke .4s; }
+    .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-num { font-family: 'Sora', sans-serif; font-size: 44px; font-weight: 800; line-height: 1; }
+    .ring-lbl { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+    /* ─── INSIGHT CARDS ──────────────────────────── */
+    .insight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .insight-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 16px;
+      border-left: 4px solid var(--indigo); transition: all .18s;
+    }
+    .insight-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+    .insight-card-title { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; }
+    .insight-card-body { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .insight-card.green { border-left-color: var(--emerald); }
+    .insight-card.red { border-left-color: var(--rose); }
+    .insight-card.amber { border-left-color: var(--amber); }
+
+    /* ─── SUGGESTION LIST ────────────────────────── */
+    .sugg-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .sugg-item {
+      display: flex; gap: 12px; padding: 14px; border-radius: var(--radius-sm);
+      background: var(--bg2); border: 1px solid var(--border); align-items: flex-start;
+    }
+    .sugg-icon { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+    .sugg-icon.green { background: rgba(16,185,129,.12); color: #059669; }
+    .sugg-icon.red { background: rgba(244,63,94,.12); color: var(--rose); }
+    .sugg-icon.amber { background: rgba(245,158,11,.12); color: #d97706; }
+    .sugg-icon.blue { background: rgba(79,70,229,.12); color: var(--indigo); }
+    .sugg-text { color: var(--text); font-size: 13.5px; line-height: 1.5; }
+
+    /* ─── KEYWORD CLOUD ──────────────────────────── */
+    .kw-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .kw { display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; border-radius: 20px; font-size: 12.5px; font-weight: 600; }
+    .kw-blue { background: rgba(79,70,229,.1); color: var(--indigo); }
+    .kw-green { background: rgba(16,185,129,.12); color: #059669; }
+    .kw-red { background: rgba(244,63,94,.1); color: #e11d48; }
+
+    /* ─── INPUT / TEXTAREA ───────────────────────── */
+    .input, .select, .textarea {
+      width: 100%; padding: 11px 16px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--bg2);
+      color: var(--text); outline: none; font: inherit; font-size: 14px;
+      transition: border-color .18s, box-shadow .18s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--indigo); background: #fff;
+      box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+    }
+    .input::placeholder, .textarea::placeholder { color: var(--faint); }
+    .textarea { min-height: 200px; resize: vertical; line-height: 1.6; }
+    .label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text2); margin-bottom: 6px; }
+
+    /* ─── RESUME OUTPUT ──────────────────────────── */
+    .resume-out {
+      background: var(--bg2); border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      padding: 28px 32px; min-height: 360px; white-space: pre-wrap;
+      font-size: 13.5px; line-height: 1.9; color: var(--text);
+    }
+    .resume-edit-area { display: none; min-height: 360px; resize: vertical; font-family: 'DM Sans', monospace; font-size: 13.5px; line-height: 1.8; }
+
+    /* ─── QUEUE / PROGRESS STATUS ────────────────── */
+    .queue-items { display: flex; flex-direction: column; gap: 14px; }
+    .queue-item { display: flex; flex-direction: column; gap: 7px; }
+    .queue-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .queue-name { font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+
+    /* ─── STAT CARDS (top row) ───────────────────── */
+    .stat-card {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1px solid var(--border); padding: 20px 22px;
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: var(--shadow-sm); transition: all .2s;
+    }
+    .stat-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .stat-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .stat-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; }
+    .stat-icon.blue { background: rgba(79,70,229,.12); color: var(--indigo); }
+    .stat-icon.green { background: rgba(16,185,129,.12); color: var(--emerald); }
+    .stat-icon.violet { background: rgba(124,58,237,.12); color: var(--violet); }
+    .stat-icon.sky { background: rgba(14,165,233,.12); color: var(--sky); }
+    .stat-val { font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 800; color: var(--text); line-height: 1; }
+    .stat-name { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+
+    /* ─── PROMO BANNER ───────────────────────────── */
+    .promo-banner {
+      background: var(--grad); border-radius: var(--radius); padding: 26px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      box-shadow: 0 6px 24px rgba(79,70,229,.28);
+    }
+    .promo-text h3 { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .promo-text p { color: rgba(255,255,255,.78); font-size: 13.5px; }
+    .promo-btn { background: #fff; color: var(--indigo); border-radius: var(--radius-sm); padding: 11px 22px; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; gap: 7px; transition: all .18s; flex: none; }
+    .promo-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+
+    /* ─── SPINNER ────────────────────────────────── */
+    .spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .75s linear infinite; display: inline-block; vertical-align: middle; }
+    .spinner.dark { border-color: var(--border2); border-top-color: var(--indigo); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── TOAST ──────────────────────────────────── */
+    .toast {
+      position: fixed; right: 24px; bottom: 28px; z-index: 100;
+      background: var(--text); color: #fff;
+      padding: 14px 20px; border-radius: var(--radius-sm);
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13.5px; font-weight: 500;
+      opacity: 0; transform: translateY(10px);
+      pointer-events: none; transition: opacity .25s, transform .25s;
+      max-width: 360px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .toast .ms { color: var(--indigo-light); font-size: 18px; flex-none; }
+
+    /* ─── SUCCESS OVERLAY ────────────────────────── */
+    .success-burst {
+      position: fixed; inset: 0; z-index: 200; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .3s;
+    }
+    .success-burst.show { opacity: 1; }
+    .success-burst-inner {
+      background: var(--surface); border-radius: 24px;
+      padding: 48px 56px; text-align: center;
+      box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+      transform: scale(.9); transition: transform .3s;
+    }
+    .success-burst.show .success-burst-inner { transform: scale(1); }
+    .success-icon { width: 80px; height: 80px; border-radius: 50%; background: rgba(16,185,129,.12); display: grid; place-items: center; margin: 0 auto 20px; }
+    .success-icon .ms { font-size: 40px; color: var(--emerald); font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 40; }
+
+    /* ─── RESPONSIVENESS ─────────────────────────── */
+    @media (max-width: 1100px) {
+      .c-3,.c-4,.c-5,.c-6,.c-7,.c-8,.c-9 { grid-column: span 12; }
+    }
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); transition: transform .3s; }
+      .sidebar.open { transform: translateX(0); }
+      .workspace { margin-left: 0; }
+      .topbar { padding: 0 20px; }
+      .content { padding: 20px; }
+      .g-2, .g-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .topbar-title { font-size: 15px; }
+      .page-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <!-- ══ SIDEBAR ══════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-logo"><span class="ms ms-fill">psychology</span></div>
+        <div>
+          <div class="brand-name">CareerPulse AI</div>
+          <div class="brand-sub">Resume Intelligence</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section-label">Workspace</div>
+        <button class="nav-link active" data-view="upload">
+          <span class="ms">cloud_upload</span> Upload Resume
+          <span class="nav-badge" id="badge-upload" style="display:none"></span>
+        </button>
+        <button class="nav-link" data-view="analysis">
+          <span class="ms">analytics</span> Analysis Results
+        </button>
+        <button class="nav-link" data-view="match">
+          <span class="ms">manage_search</span> ATS Job Match
+        </button>
+        <button class="nav-link" data-view="rewrite">
+          <span class="ms">auto_fix_high</span> AI Rewriter
+        </button>
+        <div class="nav-section-label" style="margin-top:18px;">Account</div>
+        <a class="nav-link" href="/dashboard">
+          <span class="ms">dashboard</span> Dashboard
+        </a>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      <button class="new-btn" id="new-btn">
+        <span class="ms">add_circle</span> New Analysis
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══ WORKSPACE ════════════════════════════════ -->
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title" id="topbar-title">Upload Resume</div>
+        <div class="file-chip" id="file-chip" style="display:none">
+          <span class="ms" style="font-size:14px">description</span>
+          <span id="file-chip-name">No file</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="refresh-btn" title="Refresh"><span class="ms">refresh</span></button>
+        <a class="icon-btn logout-btn" href="/logout" title="Log out"><span class="ms">logout</span></a>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ── UPLOAD VIEW ──────────────────────── -->
+      <section class="view active" id="view-upload">
+        <div class="page-head">
+          <div class="page-eyebrow">Step 1 of 4</div>
+          <h2 class="page-title">Upload Your Resumes</h2>
+          <p class="page-sub">Drop PDF, DOCX, or TXT files to start the AI-powered analysis.</p>
+        </div>
+
+        <div class="g g-12">
+          <!-- Drop zone card -->
+          <div class="card c-8">
+            <div class="card-head">
+              <div class="card-head-title"><span class="ms">cloud_upload</span> File Upload</div>
+              <div class="btn-row">
+                <button class="btn btn-ghost btn-sm" id="clear-btn">Clear All</button>
+                <button class="btn btn-primary" id="analyze-btn"><span class="ms">bolt</span> Analyze</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="upload-form">
+                <div class="dropzone" id="dz">
+                  <input type="file" id="file-input" name="resume" accept=".pdf,.docx,.txt" multiple>
+                  <div class="dz-icon"><span class="ms">upload_file</span></div>
+                  <div>
+                    <div class="dz-title">Drag & drop your resumes here</div>
+                    <div class="dz-sub" style="margin-top:4px">Or click to browse — PDF, DOCX, TXT supported</div>
+                  </div>
+                  <button type="button" class="btn btn-soft" id="browse-btn"><span class="ms">folder_open</span> Browse Files</button>
+                  <div class="file-tags" id="file-tags"></div>
+                </div>
+              </form>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>File</th>
+                    <th>Size</th>
+                    <th>Status</th>
+                    <th style="text-align:right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="file-table">
+                  <tr><td colspan="4" class="empty-row">
+                    <span class="ms" style="font-size:36px;color:var(--border2);display:block;margin-bottom:8px">description</span>
+                    No files selected yet.
+                  </td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Status panel -->
+          <div class="card c-4" style="align-self:start">
+            <div class="card-head">
+              <div class="card-head-title"><span class="ms">pending</span> Processing</div>
+              <span class="badge badge-gray" id="queue-badge">Idle</span>
+            </div>
+            <div class="card-body" id="queue-body">
+              <div style="text-align:center;padding:24px 0;color:var(--muted)">
+                <span class="ms" style="font-size:32px;color:var(--border2);display:block;margin-bottom:8px">hourglass_empty</span>
+                Upload resumes to track progress.
+              </div>
+            </div>
+          </div>
+
+          <!-- Promo banner -->
+          <div class="c-12">
+            <div class="promo-banner">
+              <div class="promo-text">
+                <h3>Match your resume to a specific job</h3>
+                <p>Paste any job description and get an instant ATS compatibility score with missing keyword analysis.</p>
+              </div>
+              <button class="promo-btn" data-view="match"><span class="ms">arrow_forward</span> Go to ATS Match</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ANALYSIS VIEW ────────────────────── -->
+      <section class="view" id="view-analysis">
+        <div class="page-head">
+          <div class="page-eyebrow">Step 2 · Analysis Dashboard</div>
+          <h2 class="page-title" id="analysis-title">Resume Results</h2>
+          <p class="page-sub" id="analysis-summary">A detailed breakdown of your resume's performance.</p>
+        </div>
+
+        <div class="g g-12">
+          <!-- Score ring -->
+          <div class="card c-4" style="align-self:start">
+            <div class="card-head"><div class="card-head-title"><span class="ms">grade</span> Overall Score</div></div>
+            <div class="card-body" style="text-align:center">
+              <div class="ring-wrap" style="width:180px;height:180px;display:block;margin:0 auto 20px">
+                <svg class="ring-svg" width="180" height="180" viewBox="0 0 180 180">
+                  <circle class="ring-bg" cx="90" cy="90" r="80"/>
+                  <circle class="ring-bar" id="score-ring" cx="90" cy="90" r="80" stroke="url(#grad-ring)" style="stroke-dashoffset:502"/>
+                  <defs>
+                    <linearGradient id="grad-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4F46E5"/>
+                      <stop offset="100%" stop-color="#7C3AED"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="ring-text">
+                  <div class="ring-num" id="score-num" style="color:var(--indigo)">0</div>
+                  <div class="ring-lbl">out of 100</div>
+                </div>
+              </div>
+              <div class="badge badge-blue" id="score-grade" style="font-size:13px;padding:7px 16px;margin-bottom:24px">Pending</div>
+              <div style="display:flex;flex-direction:column;gap:14px;text-align:left">
+                <div class="pbar-row">
+                  <div class="pbar-label"><span class="pbar-name">Readability</span><span class="pbar-val" id="read-val">0%</span></div>
+                  <div class="pbar"><div class="pbar-fill" id="read-bar" style="width:0%"></div></div>
+                </div>
+                <div class="pbar-row">
+                  <div class="pbar-label"><span class="pbar-name">Impact Score</span><span class="pbar-val" id="impact-val">0%</span></div>
+                  <div class="pbar"><div class="pbar-fill" id="impact-bar" style="width:0%;background:var(--grad-sky)"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role & Benchmarks -->
+          <div class="c-4 g" style="grid-template-columns:1fr;align-self:start">
+            <div class="card">
+              <div class="card-body">
+                <div class="page-eyebrow" style="margin-bottom:8px">Recommended Role</div>
+                <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--text)" id="rec-role">—</div>
+                <div style="margin-top:8px;font-size:12.5px;color:var(--muted)" id="ats-scan">ATS Scannability: N/A</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <div class="page-eyebrow" style="margin-bottom:14px">Market Benchmarks</div>
+                <div style="display:flex;flex-direction:column;gap:14px">
+                  <div class="pbar-row">
+                    <div class="pbar-label"><span class="pbar-name">Experience Match</span><span class="pbar-val" id="bench-exp-val">0%</span></div>
+                    <div class="pbar"><div class="pbar-fill" id="bench-exp-bar" style="width:0%"></div></div>
+                  </div>
+                  <div class="pbar-row">
+                    <div class="pbar-label"><span class="pbar-name">Skill Density</span><span class="pbar-val" id="bench-skill-val">0%</span></div>
+                    <div class="pbar"><div class="pbar-fill" id="bench-skill-bar" style="width:0%;background:linear-gradient(135deg,#7C3AED,#C084FC)"></div></div>
+                  </div>
+                  <div class="pbar-row">
+                    <div class="pbar-label"><span class="pbar-name">Education Relevance</span><span class="pbar-val" id="bench-edu-val">0%</span></div>
+                    <div class="pbar"><div class="pbar-fill" id="bench-edu-bar" style="width:0%;background:var(--grad-sky)"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keyword Suggestions -->
+          <div class="card c-4" style="align-self:start">
+            <div class="card-head"><div class="card-head-title"><span class="ms">label</span> Keyword Suggestions</div></div>
+            <div class="card-body"><div class="kw-cloud" id="kw-suggest"></div></div>
+          </div>
+
+          <!-- Weaknesses -->
+          <div class="card c-6" style="align-self:start">
+            <div class="card-head">
+              <div class="card-head-title"><span class="ms">warning</span> Weaknesses</div>
+              <span class="badge badge-red">Needs Work</span>
+            </div>
+            <div class="card-body">
+              <ul class="sugg-list" id="weakness-list"></ul>
+            </div>
+          </div>
+
+          <!-- Suggestions -->
+          <div class="card c-6" style="align-self:start">
+            <div class="card-head">
+              <div class="card-head-title"><span class="ms">tips_and_updates</span> Actionable Suggestions</div>
+              <button class="btn btn-soft btn-sm" data-view="rewrite"><span class="ms">auto_fix_high</span> Auto-Rewrite</button>
+            </div>
+            <div class="card-body">
+              <ul class="sugg-list" id="sugg-list"></ul>
+            </div>
+          </div>
+
+          <!-- Strengths -->
+          <div class="card c-12">
+            <div class="card-head">
+              <div class="card-head-title"><span class="ms">thumb_up</span> Strengths</div>
+              <span class="badge badge-green">Positive</span>
+            </div>
+            <div class="card-body">
+              <ul class="sugg-list" id="strength-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── MATCH VIEW ────────────────────────── -->
+      <section class="view" id="view-match">
+        <div class="page-head">
+          <div class="page-eyebrow">Step 3 · ATS Compatibility</div>
+          <h2 class="page-title">Job Description Match</h2>
+          <p class="page-sub" id="match-label">Compare your resume against any job posting in seconds.</p>
+        </div>
+
+        <div class="g g-12">
+          <!-- Left side panel -->
+          <div class="c-4 g" style="grid-template-columns:1fr;align-self:start">
+            <!-- Quick Upload -->
+            <div class="card">
+              <div class="card-head">
+                <div class="card-head-title"><span class="ms">cloud_upload</span> Select Resume</div>
+              </div>
+              <div class="card-body">
+                <div class="dropzone" id="dz-match" style="min-height:120px; padding:24px; gap:8px;">
+                  <input type="file" id="file-input-match" name="resume" accept=".pdf,.docx,.txt" multiple>
+                  <div class="dz-icon" style="width:48px;height:48px;border-radius:14px"><span class="ms" style="font-size:24px">upload_file</span></div>
+                  <div class="dz-title" style="font-size:14px; margin-top:4px">Drop resume or click</div>
+                </div>
+                <div style="font-size:12.5px; color:var(--muted); text-align:center; margin-top:14px;">
+                  Active: <span id="match-active-file" style="font-weight:700; color:var(--indigo)">No file</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- JD input -->
+            <div class="card">
+              <div class="card-head">
+                <div class="card-head-title"><span class="ms">work</span> Job Description</div>
+                <button class="btn btn-ghost btn-sm" id="clear-jd-btn">Clear</button>
+              </div>
+              <div class="card-body">
+                <label class="label">Paste the job requirements below</label>
+                <textarea class="textarea" id="jd-input" placeholder="e.g. 'We are looking for a Senior Software Engineer proficient in React, Node.js, AWS…'"></textarea>
+                <button class="btn btn-primary btn-full" id="ats-btn" style="margin-top:16px">
+                  <span class="ms">manage_search</span> Run Match Analysis
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="c-8 g" style="grid-template-columns:1fr">
+            <div class="g g-2">
+              <div class="card">
+                <div class="card-head"><div class="card-head-title"><span class="ms">donut_large</span> Match Score</div></div>
+                <div class="card-body" style="text-align:center">
+                  <div class="ring-wrap" style="width:130px;height:130px;display:block;margin:0 auto 14px">
+                    <svg class="ring-svg" width="130" height="130" viewBox="0 0 180 180">
+                      <circle class="ring-bg" cx="90" cy="90" r="80"/>
+                      <circle class="ring-bar" id="match-ring" cx="90" cy="90" r="80" stroke="#0EA5E9" style="stroke-dashoffset:502"/>
+                    </svg>
+                    <div class="ring-text">
+                      <div class="ring-num" id="match-num" style="font-size:32px;color:var(--sky)">0%</div>
+                    </div>
+                  </div>
+                  <div class="badge badge-blue" id="match-grade" style="margin-bottom:8px">Awaiting</div>
+                  <p style="font-size:12.5px;color:var(--muted)" id="match-fit">Run analysis to see fit.</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head"><div class="card-head-title"><span class="ms">verified</span> Match Strengths</div></div>
+                <div class="card-body"><div class="queue-items" id="match-strengths">
+                  <div style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0">Run analysis to see results.</div>
+                </div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-head-title"><span class="ms">troubleshoot</span> Skill Gap Analysis</div></div>
+              <div class="card-body"><div id="skill-gaps" style="display:flex;flex-direction:column;gap:14px">
+                <div style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0">No gaps analyzed yet.</div>
+              </div></div>
+            </div>
+
+            <div class="g g-2">
+              <div class="card">
+                <div class="card-head"><div class="card-head-title"><span class="ms">check_circle</span> Matched Keywords</div></div>
+                <div class="card-body"><div class="kw-cloud" id="matched-kw"></div></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><div class="card-head-title"><span class="ms">cancel</span> Missing Keywords</div></div>
+                <div class="card-body"><div class="kw-cloud" id="missing-kw"></div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-head-title"><span class="ms">lightbulb</span> Improvement Suggestions</div></div>
+              <div class="card-body"><ul class="sugg-list" id="match-sugg"></ul></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── REWRITE VIEW ──────────────────────── -->
+      <section class="view" id="view-rewrite">
+        <div class="page-head">
+          <div class="page-eyebrow">Step 4 · AI Generator</div>
+          <h2 class="page-title">Resume Builder</h2>
+          <p class="page-sub" id="rewrite-label">Generate a polished, recruiter-ready version of your resume.</p>
+        </div>
+
+        <div class="g g-12">
+          <div class="card c-3" style="align-self:start">
+            <div class="card-head"><div class="card-head-title"><span class="ms">tune</span> Settings</div></div>
+            <div class="card-body">
+              <label class="label">Template Style</label>
+              <select class="select" id="template-select">
+                <option value="modern">Modern</option>
+                <option value="minimal">Minimal</option>
+                <option value="ats">ATS-Optimized</option>
+              </select>
+              <button class="btn btn-primary btn-full" id="gen-btn" style="margin-top:20px">
+                <span class="ms">auto_awesome</span> Generate Resume
+              </button>
+              <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border)">
+                <div class="label" style="margin-bottom:10px">Template</div>
+                <div class="badge badge-blue" id="tmpl-badge" style="font-size:13px;padding:7px 14px">Modern</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card c-9">
+            <div class="card-head">
+              <div class="card-head-title"><span class="ms">description</span> Generated Resume</div>
+              <div class="btn-row">
+                <button class="btn btn-ghost btn-sm" id="edit-btn"><span class="ms">edit</span> Edit</button>
+                <button class="btn btn-ghost btn-sm" id="copy-btn"><span class="ms">content_copy</span> Copy</button>
+                <button class="btn btn-ghost btn-sm" id="dl-txt-btn"><span class="ms">download</span> TXT</button>
+                <button class="btn btn-soft btn-sm" id="dl-pdf-btn"><span class="ms">picture_as_pdf</span> PDF</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="resume-out" id="resume-out">Your AI-generated resume will appear here after clicking Generate.</div>
+              <textarea class="textarea resume-edit-area" id="resume-edit"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /workspace -->
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="ms">info</span>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- Success burst overlay -->
+<div class="success-burst" id="success-burst">
+  <div class="success-burst-inner">
+    <div class="success-icon"><span class="ms ms-fill">check_circle</span></div>
+    <h3 style="font-family:'Sora',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px">Analysis Complete!</h3>
+    <p style="color:var(--muted);font-size:14px">Viewing your results now…</p>
+  </div>
+</div>
+
+<!-- Hidden JD sync textarea -->
+<textarea id="jd-hidden" style="display:none"></textarea>
+
+<script>
+  /* ── Helpers ───────────────────────────────────── */
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const esc = v => String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+  const fmtSize = n => n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+  const clamp = v => Math.max(0,Math.min(100,Math.round(+v||0)));
+
+  /* ── State ─────────────────────────────────────── */
+  const S = {
+    files: [], active: null, analyses: new Map(),
+    statuses: new Map(), resumeText: '', editMode: false
+  };
+
+  const TITLES = {
+    upload: 'Upload Resume', analysis: 'Analysis Results',
+    match: 'ATS Job Match', rewrite: 'AI Resume Builder'
+  };
+
+  /* ── View system ───────────────────────────────── */
+  function setView(id) {
+    $$('.view').forEach(el => el.classList.toggle('active', el.id === 'view-'+id));
+    $$('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+    $('#topbar-title').textContent = TITLES[id] || TITLES.upload;
+    if (id==='match') syncJD();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  /* ── Toast ─────────────────────────────────────── */
+  let toastTimer;
+  function toast(msg, icon='info') {
+    const el = $('#toast');
+    el.querySelector('.ms').textContent = icon;
+    $('#toast-msg').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
+  }
+
+  /* ── Success burst ─────────────────────────────── */
+  function burst() {
+    const el = $('#success-burst');
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  /* ── Button loading state ──────────────────────── */
+  function setLoading(btn, loading, label, icon) {
+    if (!btn._orig) btn._orig = btn.innerHTML;
+    btn.disabled = loading;
+    btn.innerHTML = loading
+      ? `<span class="spinner"></span> ${label}…`
+      : `<span class="ms">${icon}</span> ${label}`;
+  }
+
+  /* ── File chip (topbar) ────────────────────────── */
+  function updateChip() {
+    const chip = $('#file-chip');
+    if (S.active) {
+      chip.style.display = 'flex';
+      $('#file-chip-name').textContent = S.active.name;
+      const maf = $('#match-active-file'); if (maf) maf.textContent = S.active.name;
+    } else {
+      chip.style.display = 'none';
+      const maf = $('#match-active-file'); if (maf) maf.textContent = 'No file';
+    }
+  }
+
+  /* ── Handle file selection ─────────────────────── */
+  function handleFiles(list) {
+    const valid = [...(list||[])].filter(f => /\.(pdf|docx|txt)$/i.test(f.name));
+    if (!valid.length) return toast('Please select PDF, DOCX, or TXT files only.', 'warning');
+    S.files = valid; S.statuses.clear();
+    valid.forEach(f => S.statuses.set(f.name, {status:'ready', label:'Ready'}));
+    S.active = valid[0];
+    updateChip(); renderFiles();
+  }
+
+  /* ── Render file table / queue ─────────────────── */
+  function renderFiles() {
+    const tags = $('#file-tags');
+    const tbody = $('#file-table');
+    const qbody = $('#queue-body');
+    const badge = $('#queue-badge');
+
+    if (!S.files.length) {
+      tags.innerHTML = '';
+      tbody.innerHTML = `<tr><td colspan="4" class="empty-row"><span class="ms" style="font-size:36px;color:var(--border2);display:block;margin-bottom:8px">description</span>No files selected yet.</td></tr>`;
+      qbody.innerHTML = `<div style="text-align:center;padding:24px 0;color:var(--muted)"><span class="ms" style="font-size:32px;color:var(--border2);display:block;margin-bottom:8px">hourglass_empty</span>Upload resumes to track progress.</div>`;
+      badge.textContent = 'Idle'; badge.className = 'badge badge-gray';
+      return;
+    }
+
+    tags.innerHTML = S.files.map(f => `<div class="file-tag"><span class="ms" style="font-size:13px">description</span>${esc(f.name)}</div>`).join('');
+    badge.textContent = S.files.length + ' file' + (S.files.length>1?'s':'');
+    badge.className = 'badge badge-blue';
+
+    const statusBadge = m => {
+      if (m.status==='completed') return `<span class="badge badge-green">Done</span>`;
+      if (m.status==='failed') return `<span class="badge badge-red">Failed</span>`;
+      if (m.status==='analyzing') return `<span class="badge badge-amber">Analyzing…</span>`;
+      return `<span class="badge badge-gray">Ready</span>`;
+    };
+
+    tbody.innerHTML = S.files.map(f => {
+      const m = S.statuses.get(f.name)||{status:'ready'};
+      return `<tr>
+        <td><div class="file-cell"><div class="file-icon"><span class="ms">${f.name.endsWith('.pdf')?'picture_as_pdf':'description'}</span></div>${esc(f.name)}</div></td>
+        <td>${fmtSize(f.size)}</td>
+        <td>${statusBadge(m)}</td>
+        <td><div class="tbl-actions">
+          <button class="btn btn-ghost btn-sm" data-select="${esc(f.name)}"><span class="ms">radio_button_checked</span>Use</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+
+    qbody.innerHTML = '<div class="queue-items">' + S.files.map(f => {
+      const m = S.statuses.get(f.name)||{};
+      const pct = m.status==='completed'?100:m.status==='analyzing'?65:m.status==='failed'?100:0;
+      const color = m.status==='failed'?'var(--rose)':m.status==='completed'?'var(--emerald)':'var(--indigo)';
+      return `<div class="queue-item">
+        <div class="queue-row">
+          <div class="queue-name">${esc(f.name)}</div>
+          <span class="badge badge-${m.status==='completed'?'green':m.status==='failed'?'red':m.status==='analyzing'?'amber':'gray'}">${esc(m.label||'Ready')}</span>
+        </div>
+        <div class="pbar"><div class="pbar-fill" style="width:${pct}%;background:${color}"></div></div>
+      </div>`;
+    }).join('') + '</div>';
+  }
+
+  /* ── Score ring ────────────────────────────────── */
+  function setRing(id, score, color) {
+    const el = $('#'+id);
+    const circumference = 502;
+    const offset = circumference - (circumference * score / 100);
+    el.style.strokeDashoffset = offset;
+    if (color) el.style.stroke = color;
+  }
+
+  /* ── Score colour ──────────────────────────────── */
+  function scoreColor(s) {
+    if (s>=80) return ['var(--emerald)', 'badge-green', 'Excellent Resume'];
+    if (s>=65) return ['var(--indigo)', 'badge-blue', 'Strong Resume'];
+    if (s>=50) return ['var(--amber)', 'badge-amber', 'Decent Resume'];
+    return ['var(--rose)', 'badge-red', 'Needs Improvement'];
+  }
+
+  /* ── Render analysis ───────────────────────────── */
+  function renderAnalysis(data, filename) {
+    const score = clamp(data.score);
+    const [col, badgeClass, grade] = scoreColor(score);
+
+    $('#analysis-title').textContent = filename||'Resume Analysis';
+    $('#analysis-summary').textContent = data.summary||'Analysis complete.';
+    $('#score-num').textContent = score;
+    $('#score-num').style.color = col;
+    setRing('score-ring', score);
+
+    const sg = $('#score-grade');
+    sg.textContent = grade; sg.className = 'badge '+badgeClass;
+    sg.style.cssText = 'font-size:13px;padding:7px 16px;margin-bottom:24px';
+
+    const setBar = (valId, barId, val, extra) => {
+      const v = clamp(val); const vId = $('#'+valId); const bId = $('#'+barId);
+      vId.textContent = v+'%'; bId.style.width = v+'%'; if (extra) bId.style.background = extra;
+    };
+    setBar('read-val','read-bar',data.readability_score);
+    setBar('impact-val','impact-bar',data.impact_score,'var(--grad-sky)');
+    setBar('bench-exp-val','bench-exp-bar',data.market_benchmarks?.experience_match);
+    setBar('bench-skill-val','bench-skill-bar',data.market_benchmarks?.skill_density,'linear-gradient(135deg,#7C3AED,#C084FC)');
+    setBar('bench-edu-val','bench-edu-bar',data.market_benchmarks?.education_relevance,'var(--grad-sky)');
+
+    // Strengths
+    const str = Array.isArray(data.strengths)?data.strengths:[];
+    $('#strength-list').innerHTML = str.length
+      ? str.map(t=>{
+          let text = t.replace(/\*\*/g, '');
+          const parts = text.split(':');
+          let content = parts.length > 1 
+            ? `<strong>${esc(parts[0].trim())}:</strong> ${esc(parts.slice(1).join(':').trim())}`
+            : esc(text.trim());
+          return `<li class="sugg-item"><div class="sugg-icon green"><span class="ms" style="font-size:16px">thumb_up</span></div><div class="sugg-text">${content}</div></li>`;
+        }).join('')
+      : '<li style="color:var(--muted);padding:8px">No strengths returned.</li>';
+
+    // Weaknesses
+    const wk = Array.isArray(data.weaknesses)?data.weaknesses:[];
+    $('#weakness-list').innerHTML = wk.length
+      ? wk.map(w=>`<li class="sugg-item"><div class="sugg-icon red"><span class="ms" style="font-size:16px">warning</span></div><div class="sugg-text">${esc(w)}</div></li>`).join('')
+      : '<li style="color:var(--muted);padding:8px">No major weaknesses detected.</li>';
+
+    // Suggestions
+    const sg2 = Array.isArray(data.suggestions)?data.suggestions:[];
+    $('#sugg-list').innerHTML = sg2.length
+      ? sg2.map((s,i)=>`<li class="sugg-item"><div class="sugg-icon amber"><span class="ms" style="font-size:16px">tips_and_updates</span></div><div class="sugg-text">${esc(s)}</div></li>`).join('')
+      : '<li style="color:var(--muted);padding:8px">No suggestions returned.</li>';
+
+    // Role, ATS, keywords
+    $('#rec-role').textContent = data.recommended_role||'—';
+    $('#ats-scan').textContent = data.ats_scannability||'ATS Scannability: N/A';
+    const kws = Array.isArray(data.keyword_suggestions)?data.keyword_suggestions:[];
+    $('#kw-suggest').innerHTML = kws.length
+      ? kws.map(k=>`<span class="kw kw-blue">${esc(k)}</span>`).join('')
+      : '<span class="badge badge-gray">No keywords</span>';
+  }
+
+  /* ── Run analysis ──────────────────────────────── */
+  async function analyze() {
+    if (!S.files.length) return toast('Please select at least one resume.', 'warning');
+    const btn = $('#analyze-btn');
+    setLoading(btn, true, 'Analyzing', 'bolt');
+    S.files.forEach(f => S.statuses.set(f.name, {status:'analyzing', label:'Analyzing'}));
+    renderFiles();
+
+    const fd = new FormData();
+    S.files.forEach(f => fd.append('resumes', f));
+    try {
+      const res = await fetch('/analyze-batch', {method:'POST', body:fd});
+      const data = await res.json();
+      (data.results||[]).forEach(item => {
+        if (item.status==='completed') {
+          S.analyses.set(item.filename, item.analysis);
+          S.statuses.set(item.filename, {status:'completed', label:'Completed'});
+        } else {
+          S.statuses.set(item.filename, {status:'failed', label:'Failed'});
+        }
+      });
+      renderFiles();
+      const first = (data.results||[]).find(r=>r.status==='completed');
+      if (first) {
+        S.active = S.files.find(f=>f.name===first.filename)||S.files[0];
+        updateChip();
+        renderAnalysis(first.analysis, first.filename);
+        burst();
+        setTimeout(()=>setView('analysis'), 1200);
+      } else {
+        toast((data.results||[])[0]?.error||'Analysis failed. Try another file.', 'error');
+      }
+    } catch {
+      S.files.forEach(f => S.statuses.set(f.name, {status:'failed',label:'Failed'}));
+      renderFiles(); toast('Could not reach server.', 'error');
+    } finally {
+      setLoading(btn, false, 'Analyze', 'bolt');
+    }
+  }
+
+  /* ── Sync job description ──────────────────────── */
+  function syncJD() {
+    const a = $('#jd-hidden'), b = $('#jd-input');
+    if (a.value && !b.value) b.value = a.value;
+    if (b.value && !a.value) a.value = b.value;
+  }
+
+  /* ── ATS match ─────────────────────────────────── */
+  async function runMatch() {
+    if (!S.active) return toast('Select a resume first.', 'warning');
+    syncJD();
+    const jd = $('#jd-input').value.trim();
+    if (jd.length<30) return toast('Paste a job description of at least 30 characters.', 'warning');
+    const btn = $('#ats-btn');
+    setLoading(btn, true, 'Matching', 'manage_search');
+    const fd = new FormData();
+    fd.append('resume', S.active);
+    fd.append('job_description', jd);
+    try {
+      const res = await fetch('/ats-match', {method:'POST', body:fd});
+      const data = await res.json();
+      if (!res.ok||data.error) return toast(data.error||'ATS match failed.', 'error');
+      renderMatch(data);
+    } catch { toast('Could not reach server.', 'error'); }
+    finally { setLoading(btn, false, 'Run Match Analysis', 'manage_search'); }
+  }
+
+  /* ── Render match ──────────────────────────────── */
+  function renderMatch(data) {
+    const score = clamp(data.match_score);
+    const [,badgeClass, grade] = scoreColor(score);
+    $('#match-num').textContent = score+'%';
+    setRing('match-ring', score, score>=65?'#10B981':score>=40?'#F59E0B':'#F43F5E');
+    const mg = $('#match-grade'); mg.textContent = grade; mg.className = 'badge '+badgeClass;
+    $('#match-fit').textContent = data.role_fit_summary||'Match analysis complete.';
+
+    const str = Array.isArray(data.match_strengths)?data.match_strengths:[];
+    $('#match-strengths').innerHTML = str.length
+      ? str.map(s=>`<div class="queue-item">
+          <div class="queue-row"><div class="queue-name">${esc(s.title||'Strength')}</div><span class="badge badge-green">+${esc(s.impact||0)}%</span></div>
+          <div style="font-size:12.5px;color:var(--muted)">${esc(s.detail||'')}</div>
+        </div>`).join('')
+      : '<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0">No strengths found.</div>';
+
+    const gaps = Array.isArray(data.skill_gaps)?data.skill_gaps:[];
+    $('#skill-gaps').innerHTML = gaps.length
+      ? gaps.map(g=>{
+          const pct = clamp(g.match);
+          const col = g.status==='verified'?'var(--emerald)':g.status==='partial'?'var(--amber)':'var(--rose)';
+          return `<div class="pbar-row">
+            <div class="pbar-label">
+              <span class="pbar-name">${esc(g.keyword||'Skill')} <span class="badge badge-gray" style="font-size:10px;padding:2px 7px">${esc(g.status||'gap')}</span></span>
+              <span class="pbar-val">${pct}%</span>
+            </div>
+            <div class="pbar"><div class="pbar-fill" style="width:${pct}%;background:${col}"></div></div>
+            <div style="font-size:12px;color:var(--muted)">${esc(g.detail||'')}</div>
+          </div>`;
+        }).join('')
+      : '<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0">No gaps identified.</div>';
+
+    const mkw = Array.isArray(data.matched_keywords)?data.matched_keywords:[];
+    $('#matched-kw').innerHTML = mkw.length ? mkw.map(k=>`<span class="kw kw-green"><span class="ms" style="font-size:12px">check</span>${esc(k)}</span>`).join('') : '<span class="badge badge-gray">None</span>';
+    const miss = Array.isArray(data.missing_keywords)?data.missing_keywords:[];
+    $('#missing-kw').innerHTML = miss.length ? miss.map(k=>`<span class="kw kw-red"><span class="ms" style="font-size:12px">close</span>${esc(k)}</span>`).join('') : '<span class="badge badge-gray">None</span>';
+
+    const sugg = Array.isArray(data.suggestions)?data.suggestions:[];
+    $('#match-sugg').innerHTML = sugg.length
+      ? sugg.map(s=>`<li class="sugg-item"><div class="sugg-icon blue"><span class="ms" style="font-size:16px">lightbulb</span></div><div class="sugg-text">${esc(s)}</div></li>`).join('')
+      : '<li style="color:var(--muted);padding:8px">No suggestions returned.</li>';
+  }
+
+  /* ── Generate resume ───────────────────────────── */
+  async function generate() {
+    if (!S.active) return toast('Select a resume first.', 'warning');
+    const btn = $('#gen-btn');
+    const tmpl = $('#template-select').value;
+    const labels = {modern:'Modern',minimal:'Minimal',ats:'ATS-Optimized'};
+    $('#tmpl-badge').textContent = labels[tmpl]||'Modern';
+    const ro = $('#resume-out');
+    ro.innerHTML = `<div style="display:flex;gap:12px;align-items:center;color:var(--muted)"><span class="spinner dark"></span> Generating your improved resume…</div>`;
+    $('#resume-edit').style.display = 'none'; ro.style.display = 'block'; S.editMode = false;
+    setLoading(btn, true, 'Generating', 'auto_awesome');
+    const fd = new FormData();
+    fd.append('resume', S.active);
+    fd.append('template_type', tmpl);
+    try {
+      const res = await fetch('/generate', {method:'POST', body:fd});
+      const data = await res.json();
+      if (!res.ok||data.error) { ro.textContent = 'Generation failed.'; return toast(data.error||'Failed.', 'error'); }
+      S.resumeText = data.improved_resume||'';
+      ro.textContent = S.resumeText;
+      $('#resume-edit').value = S.resumeText;
+      toast('Resume generated successfully!', 'check_circle');
+    } catch { ro.textContent = 'Could not reach server.'; toast('Could not reach server.', 'error'); }
+    finally { setLoading(btn, false, 'Generate Resume', 'auto_awesome'); }
+  }
+
+  /* ── Edit toggle ───────────────────────────────── */
+  function toggleEdit() {
+    if (!S.resumeText) return toast('Generate a resume before editing.', 'warning');
+    S.editMode = !S.editMode;
+    const out = $('#resume-out'), edit = $('#resume-edit'), btn = $('#edit-btn');
+    if (S.editMode) {
+      edit.value = S.resumeText; out.style.display = 'none'; edit.style.display = 'block';
+      btn.innerHTML = '<span class="ms">check</span> Done';
+    } else {
+      S.resumeText = edit.value; out.textContent = S.resumeText;
+      out.style.display = 'block'; edit.style.display = 'none';
+      btn.innerHTML = '<span class="ms">edit</span> Edit';
+    }
+  }
+
+  /* ── Reset ─────────────────────────────────────── */
+  function reset() {
+    S.files=[]; S.active=null; S.analyses.clear(); S.statuses.clear();
+    S.resumeText=''; S.editMode=false;
+    $('#file-input').value=''; $('#jd-input').value=''; $('#jd-hidden').value='';
+    $('#resume-out').textContent='Your AI-generated resume will appear here after clicking Generate.';
+    $('#resume-edit').value=''; $('#resume-edit').style.display='none';
+    $('#resume-out').style.display='block';
+    updateChip(); renderFiles(); setView('upload');
+  }
+
+  /* ── PDF download ──────────────────────────────── */
+  async function dlPDF() {
+    const txt = S.editMode ? $('#resume-edit').value : S.resumeText;
+    if (!txt) return toast('Generate a resume before exporting.', 'warning');
+    const btn = $('#dl-pdf-btn');
+    setLoading(btn, true, 'Exporting', 'picture_as_pdf');
+    try {
+      const fd = new FormData(); fd.append('resume_text', txt);
+      const res = await fetch('/download-pdf', {method:'POST', body:fd});
+      if (!res.ok) { const e=await res.json(); return toast(e.error||'PDF failed.', 'error'); }
+      const blob = await res.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'improved_resume.pdf'; a.click();
+      URL.revokeObjectURL(a.href);
+    } catch { toast('Could not reach server.', 'error'); }
+    finally { setLoading(btn, false, 'PDF', 'picture_as_pdf'); }
+  }
+
+  /* ── Event wiring ──────────────────────────────── */
+  $('#file-input').addEventListener('change', e => handleFiles(e.target.files));
+  $('#file-input-match').addEventListener('change', e => handleFiles(e.target.files));
+  $('#browse-btn').addEventListener('click', () => $('#file-input').click());
+  $('#analyze-btn').addEventListener('click', analyze);
+  $('#clear-btn').addEventListener('click', reset);
+  $('#new-btn').addEventListener('click', reset);
+  $('#refresh-btn').addEventListener('click', renderFiles);
+  $('#ats-btn').addEventListener('click', runMatch);
+  $('#gen-btn').addEventListener('click', generate);
+  $('#edit-btn').addEventListener('click', toggleEdit);
+  $('#clear-jd-btn').addEventListener('click', () => { $('#jd-input').value=''; $('#jd-hidden').value=''; });
+  $('#resume-edit').addEventListener('input', () => { S.resumeText = $('#resume-edit').value; });
+  $('#jd-input').addEventListener('input', () => { $('#jd-hidden').value = $('#jd-input').value; });
+  $('#jd-hidden').addEventListener('input', () => { if (!$('#jd-input').value) $('#jd-input').value = $('#jd-hidden').value; });
+  $('#template-select').addEventListener('change', e => {
+    const labels={modern:'Modern',minimal:'Minimal',ats:'ATS-Optimized'};
+    $('#tmpl-badge').textContent = labels[e.target.value]||'Modern';
+  });
+  $('#copy-btn').addEventListener('click', async () => {
+    const txt = S.editMode?$('#resume-edit').value:S.resumeText;
+    if (!txt) return toast('Generate a resume first.', 'warning');
+    await navigator.clipboard.writeText(txt);
+    toast('Copied to clipboard!', 'content_copy');
+  });
+  $('#dl-txt-btn').addEventListener('click', () => {
+    const txt = S.editMode?$('#resume-edit').value:S.resumeText;
+    if (!txt) return toast('Generate a resume first.', 'warning');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+    a.download = 'improved_resume.txt'; a.click();
+  });
+  $('#dl-pdf-btn').addEventListener('click', dlPDF);
+
+  /* ── Table click delegation ────────────────────── */
+  $('#file-table').addEventListener('click', e => {
+    const btn = e.target.closest('[data-select]');
+    if (!btn) return;
+    const f = S.files.find(f=>f.name===btn.dataset.select);
+    if (!f) return;
+    S.active = f; updateChip();
+    const analysis = S.analyses.get(f.name);
+    if (analysis) { renderAnalysis(analysis, f.name); setView('analysis'); }
+    toast('Selected: '+f.name, 'check_circle');
+  });
+
+  /* ── Nav view buttons ──────────────────────────── */
+  $$('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+  /* ── Drag & drop ───────────────────────────────── */
+  const dz = $('#dz');
+  ['dragenter','dragover'].forEach(n => dz.addEventListener(n, e => { e.preventDefault(); dz.classList.add('over'); }));
+  ['dragleave','drop'].forEach(n => dz.addEventListener(n, e => {
+    e.preventDefault(); dz.classList.remove('over');
+    if (n==='drop' && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+  }));
+
+  const dzMatch = $('#dz-match');
+  ['dragenter','dragover'].forEach(n => dzMatch.addEventListener(n, e => { e.preventDefault(); dzMatch.classList.add('over'); }));
+  ['dragleave','drop'].forEach(n => dzMatch.addEventListener(n, e => {
+    e.preventDefault(); dzMatch.classList.remove('over');
+    if (n==='drop' && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+  }));
+
+  /* ── Init ──────────────────────────────────────── */
+  renderFiles();
+</script>
+</body>
+</html>
