@@ -40,6 +40,26 @@
       --topbar-h: 68px;
       font-family: 'DM Sans', sans-serif;
     }
+    [data-theme="dark"] {
+      --surface: #111827;
+      --bg: #070B16;
+      --bg2: #0B1220;
+      --border: #243044;
+      --border2: #334155;
+      --text: #F8FAFC;
+      --text2: #CBD5E1;
+      --muted: #94A3B8;
+      --faint: #64748B;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.28);
+      --shadow: 0 10px 26px rgba(0,0,0,.32);
+      --shadow-lg: 0 18px 48px rgba(0,0,0,.38);
+    }
+    [data-theme="dark"] .topbar { background: rgba(7,11,22,.86); }
+    [data-theme="dark"] .card-head { background: linear-gradient(180deg,#111827 0%,#0B1220 100%); }
+    [data-theme="dark"] thead th { background: #0B1220; }
+    [data-theme="dark"] .badge-gray { background: #1F2937; color: var(--muted); }
+    [data-theme="dark"] .ring-bg, [data-theme="dark"] .pbar { stroke: #243044; background: #243044; }
+    [data-theme="dark"] input, [data-theme="dark"] textarea, [data-theme="dark"] select { background: #0B1220; color: var(--text); border-color: var(--border); }
     html { scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased; }
     h1,h2,h3,h4 { font-family: 'Sora', sans-serif; margin: 0; }
@@ -472,6 +492,7 @@
         </div>
       </div>
       <div class="topbar-right">
+        <button class="icon-btn" id="theme-toggle" title="Toggle dark mode"><span class="ms">dark_mode</span></button>
         <button class="icon-btn" id="refresh-btn" title="Refresh"><span class="ms">refresh</span></button>
         <a class="icon-btn logout-btn" href="/logout" title="Log out"><span class="ms">logout</span></a>
       </div>
@@ -564,6 +585,9 @@
           <div class="page-eyebrow">Step 2 · Analysis Dashboard</div>
           <h2 class="page-title" id="analysis-title">Resume Results</h2>
           <p class="page-sub" id="analysis-summary">A detailed breakdown of your resume's performance.</p>
+          <div class="btn-row" style="margin-top:16px">
+            <button class="btn btn-soft btn-sm" id="analysis-pdf-btn"><span class="ms">picture_as_pdf</span> Download Analysis PDF</button>
+          </div>
         </div>
 
         <div class="g g-12">
@@ -678,6 +702,9 @@
           <div class="page-eyebrow">Step 3 · ATS Compatibility</div>
           <h2 class="page-title">Job Description Match</h2>
           <p class="page-sub" id="match-label">Compare your resume against any job posting in seconds.</p>
+          <div class="btn-row" style="margin-top:16px">
+            <button class="btn btn-soft btn-sm" id="ats-pdf-btn"><span class="ms">picture_as_pdf</span> Download ATS PDF</button>
+          </div>
         </div>
 
         <div class="g g-12">
@@ -848,7 +875,9 @@
   /* ── State ─────────────────────────────────────── */
   const S = {
     files: [], active: null, analyses: new Map(),
-    statuses: new Map(), resumeText: '', editMode: false
+    statuses: new Map(), resumeText: '', editMode: false,
+    currentAnalysis: null, currentAnalysisFilename: '',
+    currentAts: null, currentAtsFilename: ''
   };
 
   const TITLES = {
@@ -864,6 +893,15 @@
     if (id==='match') syncJD();
     window.scrollTo({top:0, behavior:'smooth'});
   }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('careerPulseTheme', theme);
+    const icon = $('#theme-toggle .ms');
+    if (icon) icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+  }
+
+  applyTheme(localStorage.getItem('careerPulseTheme') || 'light');
 
   /* ── Toast ─────────────────────────────────────── */
   let toastTimer;
@@ -988,6 +1026,8 @@
   function renderAnalysis(data, filename) {
     const score = clamp(data.score);
     const [col, badgeClass, grade] = scoreColor(score);
+    S.currentAnalysis = data;
+    S.currentAnalysisFilename = filename || 'resume';
 
     $('#analysis-title').textContent = filename||'Resume Analysis';
     $('#analysis-summary').textContent = data.summary||'Analysis complete.';
@@ -1114,6 +1154,8 @@
   function renderMatch(data) {
     const score = clamp(data.match_score);
     const [,badgeClass, grade] = scoreColor(score);
+    S.currentAts = data;
+    S.currentAtsFilename = S.active?.name || 'resume';
     $('#match-num').textContent = score+'%';
     setRing('match-ring', score, score>=65?'#10B981':score>=40?'#F59E0B':'#F43F5E');
     const mg = $('#match-grade'); mg.textContent = grade; mg.className = 'badge '+badgeClass;
@@ -1224,10 +1266,40 @@
     finally { setLoading(btn, false, 'PDF', 'picture_as_pdf'); }
   }
 
+  async function downloadResultPDF(type) {
+    const isAts = type === 'ats';
+    const payload = isAts
+      ? { ats_result: JSON.stringify(S.currentAts), filename: S.currentAtsFilename }
+      : { analysis_result: JSON.stringify(S.currentAnalysis), filename: S.currentAnalysisFilename };
+    if (isAts && !S.currentAts) return toast('Run ATS match before exporting.', 'warning');
+    if (!isAts && !S.currentAnalysis) return toast('Run resume analysis before exporting.', 'warning');
+
+    const btn = isAts ? $('#ats-pdf-btn') : $('#analysis-pdf-btn');
+    const label = isAts ? 'Download ATS PDF' : 'Download Analysis PDF';
+    setLoading(btn, true, 'Exporting', 'picture_as_pdf');
+    try {
+      const fd = new FormData();
+      Object.entries(payload).forEach(([k,v]) => fd.append(k, v || ''));
+      const res = await fetch(isAts ? '/download-ats-pdf' : '/download-analysis-pdf', {method:'POST', body:fd});
+      if (!res.ok) { const e = await res.json(); return toast(e.error || 'PDF failed.', 'error'); }
+      const blob = await res.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = isAts ? 'ats_match_report.pdf' : 'resume_analysis_report.pdf';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    } catch {
+      toast('Could not reach server.', 'error');
+    } finally {
+      setLoading(btn, false, label, 'picture_as_pdf');
+    }
+  }
+
   /* ── Event wiring ──────────────────────────────── */
   $('#file-input').addEventListener('change', e => handleFiles(e.target.files));
   $('#file-input-match').addEventListener('change', e => handleFiles(e.target.files));
   $('#browse-btn').addEventListener('click', () => $('#file-input').click());
+  $('#theme-toggle').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
   $('#analyze-btn').addEventListener('click', analyze);
   $('#clear-btn').addEventListener('click', reset);
   $('#new-btn').addEventListener('click', reset);
@@ -1257,6 +1329,8 @@
     a.download = 'improved_resume.txt'; a.click();
   });
   $('#dl-pdf-btn').addEventListener('click', dlPDF);
+  $('#analysis-pdf-btn').addEventListener('click', () => downloadResultPDF('analysis'));
+  $('#ats-pdf-btn').addEventListener('click', () => downloadResultPDF('ats'));
 
   /* ── Table click delegation ────────────────────── */
   $('#file-table').addEventListener('click', e => {

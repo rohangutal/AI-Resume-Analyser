@@ -42,6 +42,9 @@ class ResumeAnalysis(db.Model):
     )
     resume_score = db.Column(db.Integer, nullable=False, default=0)
     analysis_result = db.Column(db.JSON, nullable=False)
+    ats_match_result = db.Column(db.JSON, nullable=True)
+    ats_job_description = db.Column(db.Text, nullable=True)
+    ats_match_date = db.Column(db.DateTime(timezone=True), nullable=True)
 
     user = db.relationship("User", back_populates="resumes")
 
@@ -53,4 +56,7 @@ class ResumeAnalysis(db.Model):
             "upload_date": self.upload_date.isoformat() if self.upload_date else None,
             "resume_score": self.resume_score,
             "analysis_result": self.analysis_result,
+            "ats_match_result": self.ats_match_result,
+            "ats_job_description": self.ats_job_description,
+            "ats_match_date": self.ats_match_date.isoformat() if self.ats_match_date else None,
         }

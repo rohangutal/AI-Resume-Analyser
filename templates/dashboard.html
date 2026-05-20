@@ -39,6 +39,24 @@
       --sidebar-w: 272px;
       --topbar-h: 68px;
     }
+    [data-theme="dark"] {
+      --surface: #111827;
+      --bg: #070B16;
+      --bg2: #0B1220;
+      --border: #243044;
+      --border2: #334155;
+      --text: #F8FAFC;
+      --text2: #CBD5E1;
+      --muted: #94A3B8;
+      --faint: #64748B;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.28);
+      --shadow: 0 10px 26px rgba(0,0,0,.32);
+      --shadow-lg: 0 18px 48px rgba(0,0,0,.38);
+    }
+    [data-theme="dark"] .topbar { background: rgba(7,11,22,.86); }
+    [data-theme="dark"] .card-head { background: linear-gradient(180deg,#111827 0%,#0B1220 100%); }
+    [data-theme="dark"] .badge-gray { background: #1F2937; color: var(--muted); }
+    [data-theme="dark"] .ring-bg, [data-theme="dark"] .pbar { stroke: #243044; background: #243044; }
     html { scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased; }
     h1,h2,h3,h4 { font-family: 'Sora', sans-serif; margin: 0; }
@@ -190,9 +208,22 @@
     .spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .75s linear infinite; }
     .spinner.dark { border-color: var(--border2); border-top-color: var(--indigo); }
     @keyframes spin { to { transform: rotate(360deg); } }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(2,6,23,.58); backdrop-filter: blur(8px); }
+    .modal-backdrop.show { display: flex; }
+    .modal { width: min(980px, 100%); max-height: 90vh; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+    .modal-head { position: sticky; top: 0; z-index: 1; padding: 18px 22px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .modal-title { font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 800; }
+    .modal-body { padding: 22px; display: grid; gap: 18px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .detail-section { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; background: var(--bg2); }
+    .detail-section h4 { font-size: 13px; margin-bottom: 10px; color: var(--indigo); }
+    .detail-section ul { padding-left: 18px; color: var(--text2); }
+    .detail-section li { margin-bottom: 7px; }
+    .detail-kws { display: flex; flex-wrap: wrap; gap: 7px; }
+    .detail-kw { padding: 5px 9px; border-radius: 999px; background: rgba(79,70,229,.1); color: var(--indigo); font-size: 12px; font-weight: 700; }
 
     @media (max-width: 1100px) { .g-4 { grid-template-columns: 1fr 1fr; } .g-7-5 { grid-template-columns: 1fr; } }
-    @media (max-width: 768px) { .sidebar { display: none; } .workspace { margin-left: 0; } .topbar { padding: 0 20px; } .content { padding: 20px; } .g-4 { grid-template-columns: 1fr 1fr; } .g-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .sidebar { display: none; } .workspace { margin-left: 0; } .topbar { padding: 0 20px; } .content { padding: 20px; } .g-4 { grid-template-columns: 1fr 1fr; } .g-3 { grid-template-columns: 1fr; } .detail-grid { grid-template-columns: 1fr; } }
     @media (max-width: 480px) { .g-4 { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -226,6 +257,7 @@
       <div class="topbar-title">My Dashboard</div>
       <div class="topbar-right">
         <a class="icon-btn" href="/" title="Upload"><span class="ms">cloud_upload</span></a>
+        <button class="icon-btn" id="theme-toggle" title="Toggle dark mode"><span class="ms">dark_mode</span></button>
         <div style="display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;">
           <div class="avatar" id="user-avatar">{{ user.name[0] | upper }}</div>
           <span class="user-name" id="user-name-display">{{ user.name }}</span>
@@ -409,8 +441,27 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="resume-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="resume-modal-title">Resume Analysis</div>
+        <div class="resume-date" id="resume-modal-date"></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-soft btn-sm" id="modal-analysis-pdf" href="#"><span class="ms">picture_as_pdf</span> Analysis PDF</a>
+        <a class="btn btn-ghost btn-sm" id="modal-ats-pdf" href="#"><span class="ms">picture_as_pdf</span> ATS PDF</a>
+        <button class="icon-btn" id="modal-close" title="Close"><span class="ms">close</span></button>
+      </div>
+    </div>
+    <div class="modal-body" id="resume-modal-body"></div>
+  </div>
+</div>
+
 <script>
   const $ = s => document.querySelector(s);
+  const esc = v => String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+  let RESUMES = [];
   const TIPS = [
     "Tailor your resume for each application. ATS systems look for keyword matches — use exact phrases from the job description.",
     "Quantify your achievements. Instead of 'improved sales', write 'increased sales by 32% in Q3 2023'.",
@@ -421,6 +472,15 @@
   $('#tip-text').textContent = TIPS[Math.floor(Math.random()*TIPS.length)];
 
   let chart = null;
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('careerPulseTheme', theme);
+    const icon = $('#theme-toggle .ms');
+    if (icon) icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+  }
+
+  applyTheme(localStorage.getItem('careerPulseTheme') || 'light');
 
   function scoreColor(s) {
     if (s>=80) return { cls:'score-hi', grade:'Excellent', ring:'var(--emerald)' };
@@ -464,13 +524,63 @@
       return `<div class="resume-card" data-id="${r.id}">
         <div class="resume-file-icon"><span class="ms">${(r.file_name||'').endsWith('.pdf')?'picture_as_pdf':'description'}</span></div>
         <div class="resume-info">
-          <div class="resume-name">${r.file_name||'Resume'}</div>
+          <div class="resume-name">${esc(r.file_name||'Resume')}</div>
           <div class="resume-date">${date}</div>
         </div>
         <div class="resume-score-badge ${cls}">${s}</div>
         <button class="icon-btn delete-btn" title="Delete" style="color:var(--rose); border:none; margin-left:8px; background:rgba(244,63,94,.08);" onclick="deleteResume(${r.id}, event)"><span class="ms">delete</span></button>
       </div>`;
     }).join('');
+  }
+
+  function list(items) {
+    return Array.isArray(items) && items.length
+      ? `<ul>${items.map(item => {
+          if (typeof item === 'object' && item) {
+            const label = item.title || item.keyword || 'Item';
+            const detail = item.detail || item.status || item.impact || '';
+            return `<li><strong>${esc(label)}</strong>${detail ? ': ' + esc(detail) : ''}</li>`;
+          }
+          return `<li>${esc(item)}</li>`;
+        }).join('')}</ul>`
+      : '<p style="color:var(--muted)">No items available.</p>';
+  }
+
+  function chips(items) {
+    return Array.isArray(items) && items.length
+      ? `<div class="detail-kws">${items.map(k=>`<span class="detail-kw">${esc(k)}</span>`).join('')}</div>`
+      : '<p style="color:var(--muted)">No keywords available.</p>';
+  }
+
+  function showResumeDetail(id) {
+    const resume = RESUMES.find(r => String(r.id) === String(id));
+    if (!resume) return;
+    const analysis = typeof resume.analysis_result === 'string' ? JSON.parse(resume.analysis_result) : (resume.analysis_result || {});
+    const ats = typeof resume.ats_match_result === 'string' ? JSON.parse(resume.ats_match_result) : resume.ats_match_result;
+    const date = resume.upload_date ? new Date(resume.upload_date).toLocaleString() : 'Unknown date';
+
+    $('#resume-modal-title').textContent = resume.file_name || 'Resume Analysis';
+    $('#resume-modal-date').textContent = date;
+    $('#modal-analysis-pdf').href = `/resume/${resume.id}/analysis-pdf`;
+    $('#modal-ats-pdf').href = ats ? `/resume/${resume.id}/ats-pdf` : '#';
+    $('#modal-ats-pdf').style.opacity = ats ? '1' : '.55';
+    $('#modal-ats-pdf').onclick = ats ? null : (event) => { event.preventDefault(); alert('No ATS match analysis has been saved for this resume yet.'); };
+
+    $('#resume-modal-body').innerHTML = `
+      <div class="detail-grid">
+        <div class="detail-section"><h4>Analysis Summary</h4><p>${esc(analysis.summary || 'Analysis complete.')}</p></div>
+        <div class="detail-section"><h4>Scores</h4><p><strong>Resume:</strong> ${clamp(analysis.score)} / 100</p><p><strong>Readability:</strong> ${clamp(analysis.readability_score)}%</p><p><strong>Impact:</strong> ${clamp(analysis.impact_score)}%</p></div>
+        <div class="detail-section"><h4>Strengths</h4>${list(analysis.strengths)}</div>
+        <div class="detail-section"><h4>Weaknesses</h4>${list(analysis.weaknesses)}</div>
+        <div class="detail-section"><h4>Suggestions</h4>${list(analysis.suggestions)}</div>
+        <div class="detail-section"><h4>Keywords</h4>${chips(analysis.keyword_suggestions)}</div>
+      </div>
+      <div class="detail-section">
+        <h4>ATS Match Analysis</h4>
+        ${ats ? `<p style="margin-bottom:10px"><strong>Match Score:</strong> ${clamp(ats.match_score)} / 100</p><p style="margin-bottom:14px">${esc(ats.role_fit_summary || 'Match analysis complete.')}</p><div class="detail-grid"><div>${chips(ats.matched_keywords)}</div><div>${chips(ats.missing_keywords)}</div></div><div style="margin-top:14px">${list(ats.suggestions)}</div>` : '<p style="color:var(--muted)">No ATS match has been saved for this resume yet. Run ATS Job Match after selecting this resume to save it here.</p>'}
+      </div>
+    `;
+    $('#resume-modal').classList.add('show');
   }
 
   function renderStats(resumes) {
@@ -576,6 +686,7 @@
       if (!res.ok) return;
       const data = await res.json();
       const resumes = data.resumes || [];
+      RESUMES = resumes;
       const progress = data.progress || '';
 
       renderStats(resumes);
@@ -590,6 +701,13 @@
   }
 
   loadData();
+  $('#theme-toggle').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+  $('#history-list').addEventListener('click', e => {
+    const card = e.target.closest('.resume-card');
+    if (card && !e.target.closest('.delete-btn')) showResumeDetail(card.dataset.id);
+  });
+  $('#modal-close').addEventListener('click', () => $('#resume-modal').classList.remove('show'));
+  $('#resume-modal').addEventListener('click', e => { if (e.target.id === 'resume-modal') $('#resume-modal').classList.remove('show'); });
 </script>
 </body>
 </html>
